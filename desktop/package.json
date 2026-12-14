@@ -1,0 +1,50 @@
+{
+  "name": "ashdeck-agent",
+  "productName": "AshDeck",
+  "version": "1.0.0",
+  "description": "AshDeck desktop agent - opens apps, URLs and folders when you press a button on your phone",
+  "main": "main.js",
+  "author": "Ashish",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "test": "node test.js",
+    "dist:mac": "electron-builder --mac",
+    "dist:win": "electron-builder --win"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4",
+    "ws": "^8.23.2"
+  },
+  "devDependencies": {
+    "electron": "^45.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "com.ashish.ashdeck",
+    "productName": "AshDeck",
+    "files": [
+      "main.js",
+      "server.js",
+      "apps.js",
+      "store.js",
+      "assets/**"
+    ],
+    "mac": {
+      "target": "dmg",
+      "icon": "assets/icon.png",
+      "category": "public.app-category.productivity",
+      "extendInfo": {
+        "LSUIElement": true
+      }
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}
